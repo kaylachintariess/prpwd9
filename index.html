@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem CRUD Perpustakaan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Manajemen Buku Perpustakaan</h1>
+      <p>Kelola data buku: tambah, tampilkan, ubah stok/edisi, dan hapus buku</p>
+    </header>
+
+    <!-- CREATE & UPDATE FORM -->
+    <section class="card">
+      <h2 id="form-title">Tambah Buku Baru</h2>
+      <form id="book-form">
+        <input type="hidden" id="book-id" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="judul">Judul Buku *</label>
+            <input type="text" id="judul" placeholder="Contoh: Pemrograman Web" required />
+          </div>
+
+          <div class="form-group">
+            <label for="penulis">Penulis *</label>
+            <input type="text" id="penulis" placeholder="Contoh: Budi Santoso" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edisi">Edisi Buku *</label>
+            <input type="text" id="edisi" placeholder="Contoh: Edisi ke-2 (2025)" required />
+          </div>
+
+          <div class="form-group">
+            <label for="stok">Jumlah Stok *</label>
+            <input type="number" id="stok" min="0" placeholder="Contoh: 10" required />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary">Simpan Buku</button>
+          <button type="button" id="cancel-btn" class="btn btn-secondary hidden">Batal Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- READ & SEARCH -->
+    <section class="card">
+      <div class="table-header">
+        <h2>Daftar Buku (<span id="total-books">0</span>)</h2>
+        <input type="text" id="search-input" class="search-box" placeholder="Cari judul, penulis, atau edisi..." />
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Judul Buku</th>
+              <th>Penulis</th>
+              <th>Edisi</th>
+              <th>Stok</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="book-list">
+            <!-- Data buku dirender lewat JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
